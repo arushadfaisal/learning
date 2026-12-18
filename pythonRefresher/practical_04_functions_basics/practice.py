@@ -8,7 +8,10 @@
 #   - Example: 0 -> 32.0, 100 -> 212.0
 def celsius_to_fahrenheit(celsius):
     # Your code here...
-    return None
+
+    fahrenheit = (celsius * 9 / 5) + 32
+
+    return fahrenheit
 
 
 # TODO 2: Calculate total bill after adding a tip
@@ -17,7 +20,10 @@ def celsius_to_fahrenheit(celsius):
 #   - Wrap the result in `round(..., 2)` so cents stay clean.
 def add_tip(bill, tip_percent=15):
     # Your code here...
-    return None
+
+    total_bill = round(bill + (bill * tip_percent/100), 2)
+
+    return total_bill
 
 
 # TODO 3: Split the tipped bill evenly across `people`
@@ -26,7 +32,14 @@ def add_tip(bill, tip_percent=15):
 #   - Step C: Divide by `people` and return `round(per_person, 2)`
 def split_bill(bill, people, tip_percent=15):
     # Your code here...
-    return None
+
+    if people == 0:
+        return None
+
+    grand_total = add_tip(bill, tip_percent)
+    per_person = grand_total / people
+
+    return per_person
 
 
 # =====================================================================
