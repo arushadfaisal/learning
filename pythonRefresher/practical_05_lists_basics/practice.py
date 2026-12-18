@@ -12,7 +12,13 @@ SAMPLE_PLAYLIST = ["Starboy", "Blinding Lights", "Levitating", "As It Was", "Esp
 #   - Step D: Return `updated`
 def queue_songs(playlist, play_next, add_to_end):
     # Your code here...
-    return None
+
+    updated = playlist.copy()
+
+    updated.insert(0, play_next)
+    updated.append(add_to_end)
+
+    return updated
 
 
 # TODO 2: Safely remove a song without crashing if it isn't in the playlist
@@ -22,7 +28,13 @@ def queue_songs(playlist, play_next, add_to_end):
 #   - Step D: Return `updated`
 def safe_remove_song(playlist, song_to_remove):
     # Your code here...
-    return None
+
+    updated = playlist.copy()
+
+    if song_to_remove in updated:
+        updated.remove(song_to_remove)
+
+    return updated
 
 
 # TODO 3: Grab the Top 3 songs and the very last song
@@ -32,7 +44,16 @@ def safe_remove_song(playlist, song_to_remove):
 #   - Step D: Return `[top_three, last_song]`
 def get_top_three_and_last(playlist):
     # Your code here...
-    return None
+
+    if len(playlist) == 0:
+        return [[], None]
+
+    top_three = playlist[:3]
+    last_song = playlist[-1]
+
+    updated = [top_three, last_song]
+
+    return updated
 
 
 # =====================================================================
