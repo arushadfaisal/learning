@@ -17,7 +17,15 @@ CAFE_MENU = {
 #             Otherwise return `f"${price:.2f}"`
 def get_drink_price(menu, drink_name):
     # Your code here...
-    return None
+
+    clean_name = drink_name.lower().strip()
+    price = menu.get(clean_name)
+
+    if clean_name not in menu:
+        return "Not on menu"
+    else:
+        return f"${price:.2f}"
+
 
 
 # TODO 2: Count how many votes each food option received
@@ -28,7 +36,13 @@ def get_drink_price(menu, drink_name):
 #   - Step D: Return `tally`
 def count_votes(votes):
     # Your code here...
-    return None
+
+    tally = {}
+
+    for choice in votes:
+        tally[choice] = tally.get(choice, 0) + 1
+
+    return tally
 
 
 # TODO 3: Sum the total cost of a customer's shopping cart dictionary
@@ -37,8 +51,14 @@ def count_votes(votes):
 #   - Multiply `menu.get(item, 0.0) * qty` and add to `total`
 #   - Return `round(total, 2)`
 def calculate_cart_total(menu, cart):
-    # Your code here...
-    return None
+
+    total = 0
+
+    for item, qty in cart.items():
+        total += menu.get(item, 0.0) * qty
+
+    
+    return round(total, 2)
 
 
 # =====================================================================

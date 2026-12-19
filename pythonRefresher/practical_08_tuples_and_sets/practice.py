@@ -8,7 +8,11 @@
 #   - Otherwise return `(min(scores), max(scores))`
 def get_score_bounds(scores):
     # Your code here...
-    return None
+
+    if len(scores) == 0:
+        return (0, 0)
+    else:
+        return (min(scores), max(scores))
 
 
 # TODO 2: Unpack (name, department) tuples into badge strings
@@ -17,7 +21,13 @@ def get_score_bounds(scores):
 #   - Build and return a list of strings like: ["Sara (Design)", "Liam (Backend)"]
 def format_staff_badges(staff_tuples):
     # Your code here...
-    return None
+
+    staff_list = []
+
+    for name, dept in staff_tuples:
+        staff_list.append(f"{name} ({dept})")
+
+    return staff_list
 
 
 # TODO 3: Compare Day 1 and Day 2 guest lists using `set` math
@@ -27,7 +37,14 @@ def format_staff_badges(staff_tuples):
 #   - Step D: Return `{"both_days": ..., "only_day1": ...}`
 def analyze_attendance(day1_guests, day2_guests):
     # Your code here...
-    return None
+
+    s1 = set(day1_guests)
+    s2 = set(day2_guests)
+
+    both_days = sorted(s1 & s2)
+    only_day1 = sorted(s1 - s2)
+
+    return {"both_days": both_days, "only_day1": only_day1}
 
 
 # =====================================================================

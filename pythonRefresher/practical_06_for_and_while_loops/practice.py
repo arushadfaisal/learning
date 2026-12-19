@@ -12,7 +12,14 @@ WEEKLY_STEPS = [8400, 12300, 10050, 6200, 15100, 9900, 11000]
 #   - Step D: Return `hit_days`
 def count_goal_days(daily_steps, goal=10000):
     # Your code here...
-    return None
+
+    hit_days = 0
+
+    for steps in daily_steps:
+        if steps >= goal:
+            hit_days += 1
+
+    return hit_days
 
 
 # TODO 2: Build a numbered leaderboard list using `enumerate`
@@ -23,7 +30,13 @@ def count_goal_days(daily_steps, goal=10000):
 #   - Step D: Return `lines`
 def format_leaderboard(players):
     # Your code here...
-    return None
+
+    lines = []
+
+    for rank, name in enumerate(players, start = 1):
+        lines.append(f"#{rank}: {name}")
+
+    return lines
 
 
 # TODO 3: Simulate weekly savings with a `while` loop
@@ -33,7 +46,17 @@ def format_leaderboard(players):
 #   - Example: start=20, deposit=30, target=100 -> Week 1 (50), Week 2 (80), Week 3 (110) -> returns 3
 def weeks_to_reach_goal(starting_balance, weekly_deposit, target_amount):
     # Your code here...
-    return None
+
+    running_balance = starting_balance
+    weeks = 0
+
+    while (running_balance < target_amount):
+
+        running_balance += weekly_deposit
+        weeks += 1
+
+
+    return weeks
 
 
 # =====================================================================
