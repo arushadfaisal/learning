@@ -8,7 +8,12 @@
 #   - Inside `except (ValueError, TypeError):`, `return default`
 def safe_parse_int(text, default=0):
     # Your code here...
-    return None
+
+    try:
+        return int(text)
+    except (ValueError, TypeError):
+        return default
+
 
 
 # TODO 2: Calculate the average of `numbers`, catching `ZeroDivisionError`
@@ -16,7 +21,12 @@ def safe_parse_int(text, default=0):
 #   - Inside `except ZeroDivisionError:`, `return 0.0`
 def safe_average(numbers):
     # Your code here...
-    return None
+
+    try:
+        avg = sum(numbers) / len(numbers)
+        return round(avg, 2)
+    except ZeroDivisionError:
+        return 0.0
 
 
 # TODO 3: Validate a bank withdrawal and `raise ValueError(...)` on invalid requests
@@ -25,7 +35,14 @@ def safe_average(numbers):
 #   - Otherwise             -> `return balance - amount`
 def withdraw_money(balance, amount):
     # Your code here...
-    return None
+
+    if (amount <= 0):
+        raise ValueError("Amount must be positive")
+    elif (amount > balance):
+        raise ValueError("Insufficient funds")
+    else:
+        return balance - amount
+
 
 
 # =====================================================================

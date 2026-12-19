@@ -14,6 +14,16 @@ from pathlib import Path
 #             and return `[line.strip() for line in file if line.strip()]`
 def save_and_read_lines(file_path, lines):
     # Your code here...
+
+    with open(file_path, "w", encoding="utf-8") as f:
+
+        for line in lines:
+            f.write(line + "\n")
+
+    with open(file_path, "r", encoding="utf-8") as f:
+
+        return [line.strip() for line in f if line.strip()]
+    
     return None
 
 
@@ -23,7 +33,12 @@ def save_and_read_lines(file_path, lines):
 #   - Return `True` when done
 def save_todos_json(json_path, todos):
     # Your code here...
-    return None
+
+    with open(json_path, "w", encoding="utf-8") as file:
+
+        json.dump(todos, file, indent=2)
+
+    return True
 
 
 # TODO 3: Load todos from `json_path` (returning `[]` if the file doesn't exist!)
@@ -31,6 +46,14 @@ def save_todos_json(json_path, todos):
 #   - Inside `except FileNotFoundError:`, `return []`
 def load_todos_json(json_path):
     # Your code here...
+
+    try:
+        with open(json_path, "r", encoding="utf-8") as file:
+            return json.load(file)
+
+    except FileNotFoundError:
+        return []
+
     return None
 
 
