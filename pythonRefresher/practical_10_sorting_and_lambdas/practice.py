@@ -19,7 +19,10 @@ PLAYERS = [
 #   - Return a new list using `sorted(items, key=lambda item: item["price"])`
 def sort_by_price_asc(items):
     # Your code here...
-    return None
+
+    sorted_list = sorted(items, key=lambda item: item["price"])
+
+    return sorted_list
 
 
 # TODO 2: Find the MVP player dictionary with the highest `"points"`
@@ -27,7 +30,13 @@ def sort_by_price_asc(items):
 #   - Otherwise use `max(players, key=lambda p: p["points"])`
 def find_mvp_player(players):
     # Your code here...
-    return None
+
+    if len(players) == 0:
+        return None
+    else:
+        mvp = max(players, key=lambda player: player["points"])
+
+    return mvp
 
 
 # TODO 3: Audit inventory health using `any()` and `all()`
@@ -36,7 +45,15 @@ def find_mvp_player(players):
 #   - Return `{"has_sold_out": has_sold_out, "all_prices_valid": all_prices_valid}`
 def audit_inventory(items):
     # Your code here...
-    return None
+
+    if any(item["stock"] == 0 for item in items):
+        has_sold_out = True
+
+    if all(item["price"] > 0 for item in items):
+        all_prices_valid = True
+
+
+    return {"has_sold_out": has_sold_out, "all_prices_valid": all_prices_valid}
 
 
 # =====================================================================

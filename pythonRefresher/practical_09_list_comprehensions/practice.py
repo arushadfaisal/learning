@@ -14,14 +14,20 @@ PRODUCTS = [
 #   - Pattern: `[p["name"].upper() for p in products]`
 def get_uppercase_names(products):
     # Your code here...
-    return None
+
+    upper_list = [p["name"].upper() for p in products]
+
+    return upper_list
 
 
 # TODO 2: Return names of products that are `in_stock` AND cost `<= max_price`
 #   - Pattern: `[p["name"] for p in products if ... and ...]`
 def get_affordable_in_stock(products, max_price):
     # Your code here...
-    return None
+
+    limit_list = [p["name"] for p in products if p["in_stock"] and p["price"] <= max_price]
+
+    return limit_list
 
 
 # TODO 3: Build a `{sku: discounted_price}` dictionary (10% off) using a dict comprehension
@@ -29,7 +35,10 @@ def get_affordable_in_stock(products, max_price):
 #   - Pattern: `{p["sku"]: ... for p in products}`
 def build_discount_lookup(products):
     # Your code here...
-    return None
+
+    discount = {p["sku"]: round(p["price"] * 0.9, 2) for p in products}
+
+    return discount
 
 
 # =====================================================================
