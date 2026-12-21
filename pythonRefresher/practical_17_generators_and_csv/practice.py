@@ -40,7 +40,6 @@ def filter_high_value_sales(sales_stream, min_amount):
             yield sale
 
 
-
 # TODO 3: Sum total revenue per category from `csv_path`
 #   - Create `totals = {}`
 #   - Loop `for sale in stream_sales_rows(csv_path):`
@@ -52,9 +51,11 @@ def revenue_by_category(csv_path):
     totals = {}
 
     for sale in stream_sales_rows(csv_path):
-        totals.get(totals[cat], 0.0)
+        
+        if sale["category"]:
+                totals[sale["category"]] = totals.get(sale["category"], 0.0) + sale["amount"]
 
-    return None
+    return totals
 
 
 # =====================================================================
