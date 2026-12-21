@@ -14,7 +14,11 @@ SAFE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 #   - Step B: Join the list into a single string with `"".join(...)` and return it
 def generate_invite_code(length=6):
     # Your code here...
-    return None
+
+    code = random.choices(SAFE_ALPHABET, k=length)
+    final_list = "".join(code)
+
+    return final_list
 
 
 # TODO 2: Return how many days remain from `today_iso` until `target_iso`
@@ -23,7 +27,12 @@ def generate_invite_code(length=6):
 #   - Step B: Subtract `target_date - today_date` and return `.days`
 def days_until(today_iso, target_iso):
     # Your code here...
-    return None
+
+    today = date.fromisoformat(today_iso)
+    target = date.fromisoformat(target_iso)
+    difference = target - today
+
+    return difference.days
 
 
 # TODO 3: Find the top `k` most used hashtags (case-insensitive)
@@ -31,7 +40,11 @@ def days_until(today_iso, target_iso):
 #   - Step B: Use `Counter(lower_tags).most_common(k)` and return the result
 def top_hashtags(tags, k=2):
     # Your code here...
-    return None
+
+    lower_tags = [t.lower() for t in tags]
+    count = Counter(lower_tags).most_common(k)
+
+    return count
 
 
 # =====================================================================

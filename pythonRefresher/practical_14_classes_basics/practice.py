@@ -6,26 +6,33 @@
 class Wallet:
     # TODO 1: Initialize `self.owner` and `self.balance`
     def __init__(self, owner, balance=0.0):
-        # Your code here...
+        self.owner = owner
+        self.balance = balance
         pass
 
     # TODO 2a: Add `amount` to `self.balance` (only when `amount > 0`) and return `self.balance`
     def deposit(self, amount):
-        # Your code here...
-        return None
+        if amount > 0 : self.balance += amount 
+
+        return self.balance
 
     # TODO 2b: Spend money safely
     #   - If `amount <= 0`, return `False`
     #   - If `amount <= self.balance`, subtract `amount` from `self.balance` and return `True`
     #   - Otherwise (not enough money!), do NOT change `self.balance` and return `False`
     def spend(self, amount):
-        # Your code here...
-        return None
+        if amount <= 0 : 
+            return False
+        elif amount <= self.balance : 
+            self.balance -= amount
+            return True
+        else: 
+            return False
 
     # TODO 3: Return a friendly string like: "Alex's Wallet: $45.50"
     def __str__(self):
-        # Your code here...
-        return ""
+        
+        return f"Alex's Wallet: ${self.balance:.2f}"
 
 
 # =====================================================================

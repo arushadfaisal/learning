@@ -15,14 +15,20 @@ from dataclasses import dataclass
 @dataclass
 class OrderItem:
     # Replace `pass` with your fields and @property!
-    pass
+    name: str
+    unit_price: float
+    quantity: int = 1
+
+    @property
+    def line_total(self) -> float:
+        return round(self.unit_price * self.quantity, 2)
 
 
 # TODO 3: Sum `item.line_total` across a list of `OrderItem` objects
 #   - Hint: `return round(sum(item.line_total for item in items), 2)`
 def summarize_order(items: list[OrderItem]) -> float:
     # Your code here...
-    return 0.0
+    return round(sum(item.line_total for item in items) ,2)
 
 
 # =====================================================================
