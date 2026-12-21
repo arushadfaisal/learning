@@ -23,8 +23,10 @@ SAMPLE_CSV = """order_id,category,amount
 #       `{"order_id": int(row["order_id"]), "category": row["category"], "amount": float(row["amount"])}`
 def stream_sales_rows(csv_path):
     # Your code here...
-    return
-    yield  # (Placeholder so Python recognizes this stub; replace with your loop + yield!)
+
+    with open(csv_path, "r", encoding="utf-8", newline="") as file:
+        for row in csv.DictReader(file):
+            yield {"order_id": int(row["order_id"]), "category": row["category"], "amount": float(row["amount"])}    
 
 
 # TODO 2: Generator that yields only sales with `sale["amount"] >= min_amount`
@@ -32,8 +34,11 @@ def stream_sales_rows(csv_path):
 #   - If `sale["amount"] >= min_amount`, `yield sale`
 def filter_high_value_sales(sales_stream, min_amount):
     # Your code here...
-    return
-    yield
+
+    for sale in sales_stream:
+        if sale["amount"] >= min_amount:
+            yield sale
+
 
 
 # TODO 3: Sum total revenue per category from `csv_path`
@@ -43,6 +48,12 @@ def filter_high_value_sales(sales_stream, min_amount):
 #   - Return `totals`
 def revenue_by_category(csv_path):
     # Your code here...
+
+    totals = {}
+
+    for sale in stream_sales_rows(csv_path):
+        totals.get(totals[cat], 0.0)
+
     return None
 
 

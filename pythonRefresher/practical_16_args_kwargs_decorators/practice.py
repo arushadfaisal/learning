@@ -10,7 +10,13 @@ from functools import wraps
 #   - Example: sum_everything() -> 0
 def sum_everything(*numbers):
     # Your code here...
-    return None
+
+    total = 0
+
+    for number in numbers:
+        total += number
+
+    return total
 
 
 # TODO 2: Build a user dictionary combining required `username` with any `**extra_fields`
@@ -19,7 +25,8 @@ def sum_everything(*numbers):
 #   - Hint: `return {"username": username, **extra_fields}`
 def build_user_profile(username, **extra_fields):
     # Your code here...
-    return None
+
+    return {"username": username, **extra_fields}
 
 
 # TODO 3: Complete the `@ensure_non_negative` decorator
@@ -30,7 +37,10 @@ def ensure_non_negative(fn):
     @wraps(fn)
     def wrapper(*args, **kwargs):
         # Your code here...
-        return None
+
+        result = fn(*args, **kwargs)
+
+        return (0 if result < 0 else result)
 
     return wrapper
 
